@@ -3001,7 +3001,7 @@ function playNext() {
   // the record -- replaces the old fixed setTimeout(..., 800) guess.
   playRandomNeedleDrop().then(() => {
     currentAudio.play().catch(err => {
-      console.error("Playback failed:", err.name, err.message);
+      console.error("Playback failed:", activeSong && activeSong.full, "--", err.name, err.message);
       /* ==== FIX: DON'T STRAND THE UI ON A FAILED PLAY() ====
          Previously this catch just logged and did nothing else. Since
          currentAudio.onplay (above) never fires when play() rejects,
